@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Glow Salon Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page auth-admin">
+  <main class="auth-wrap">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <a class="auth-back" href="index.html">← Back</a>
+      <div class="auth-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h1 id="authTitle">Admin Login</h1>
+      <p class="auth-sub">Salon operations panel mein khush aamdeed.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign in as Admin</button>
+      </form>
+      <p class="auth-hint">Demo: <strong>admin / admin123</strong></p>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      App.handleLogin('admin', 'admin-login.html');
+    });
+  </script>
+</body>
+</html>
